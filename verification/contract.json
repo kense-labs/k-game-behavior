@@ -1,0 +1,8 @@
+{
+  "scope": "纯 K 行为树组合节点求值器，严格实现 Sequence(全成即成)/Selector(一成即成)/Inverter(反转)及 Running 短路语义。",
+  "domain": "节点类型(0..3)与两子节点状态(0=Fail,1=Success,2=Running)共 24 组行为树验证。",
+  "mutant": [
+    "    if req.node_type == 0 {",
+    "    if req.node_type == 99 {"
+  ]
+}
