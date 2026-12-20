@@ -14,5 +14,12 @@ fn main() {
     let e = game_behavior::tick_tree(bad);
     assert(!e.ok && e.rc == 1);
     assert(game_behavior::behavior_diagnostic(e.rc) == "invalid_bt_node_type");
+    assert(game_behavior::behavior_diagnostic(0) == "ok");
+    assert(game_behavior::behavior_diagnostic(1) == "invalid_bt_node_type");
+    assert(game_behavior::behavior_diagnostic(2) == "invalid_child_status");
+    assert(game_behavior::behavior_diagnostic(99) == "unknown_error");
+    var cov_s_1 = game_behavior::BtNode { node_type: 0, child_a: -1, child_b: 0 };
+    let cov_r_1 = game_behavior::tick_tree(cov_s_1);
+    assert(!cov_r_1.ok && cov_r_1.rc == 2);
     print("E2E OK");
 }
