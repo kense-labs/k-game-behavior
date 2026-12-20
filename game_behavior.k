@@ -1,7 +1,7 @@
 namespace game_behavior;
 
 import std;
-import .internal.core;
+import .internal.game_behavior_core;
 
 struct BtNode {
     node_type: i64 = 0,
@@ -31,9 +31,9 @@ fn tick_tree(req: BtNode&) -> BtTickResult {
     }
     var st: i64 = 0;
     if req.node_type == 0 {
-        st = core::eval_sequence(req.child_a, req.child_b);
+        st = game_behavior_core::eval_sequence(req.child_a, req.child_b);
     } else {
-        st = core::eval_selector(req.child_a, req.child_b);
+        st = game_behavior_core::eval_selector(req.child_a, req.child_b);
     }
     return BtTickResult { ok: true, rc: 0, status: st };
 }

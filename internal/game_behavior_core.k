@@ -1,4 +1,4 @@
-namespace core;
+namespace game_behavior_core;
 
 import std;
 
