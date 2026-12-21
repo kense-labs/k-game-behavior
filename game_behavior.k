@@ -15,14 +15,14 @@ struct BtTickResult {
     status: i64  = 0,
 }
 
-fn behavior_diagnostic(rc: i64) -> const u8[:] {
+inline fn behavior_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_bt_node_type"; }
     if rc == 2 { return "invalid_child_status"; }
     return "unknown_error";
 }
 
-fn tick_tree(req: BtNode&) -> BtTickResult {
+inline fn tick_tree(req: BtNode&) -> BtTickResult {
     if req.node_type < 0 || req.node_type > 1 {
         return BtTickResult { ok: false, rc: 1, .. };
     }
